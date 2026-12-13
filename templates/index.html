@@ -164,6 +164,84 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
 .tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
 .ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
 @media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* SHADIN GLORY — unified premium black / royal-gold / fire-red theme */
+:root{
+  --sg-bg:#070608;--sg-panel:#140b0d;--sg-panel2:#1d0d11;
+  --sg-gold:#ffc247;--sg-gold2:#ffe2a0;--sg-red:#e32630;--sg-red2:#ff5142;
+  --sg-text:#fff8ed;--sg-muted:#c4ad9d;--sg-line:rgba(255,194,71,.25);
+}
+html,body{
+  color:var(--sg-text)!important;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(190,24,42,.22),transparent 38%),
+    radial-gradient(ellipse at 88% 92%,rgba(255,160,38,.13),transparent 34%),
+    linear-gradient(145deg,#070608 0%,#16090d 52%,#080608 100%)!important;
+}
+body{background-attachment:fixed!important}
+header,nav,aside,main,section,article,
+.card,.panel,.stat,.account,.gi-card,.dialog,.modal,.box,.container-card,
+.sidebar,.workspace,.topbar,.top,.wrap,.content,.auth-card,.login-card{
+  border-color:var(--sg-line)!important;
+}
+.card,.panel,.stat,.account,.gi-card,.dialog,.modal,.box,.container-card,
+.sidebar,.workspace,.auth-card,.login-card,.table-wrap,.section-card{
+  background:linear-gradient(145deg,rgba(39,16,19,.96),rgba(13,9,11,.98))!important;
+  box-shadow:0 18px 46px rgba(0,0,0,.42),inset 0 1px rgba(255,226,160,.055)!important;
+}
+header,.topbar,.top,.workspace-bar,.panel-head{
+  background:linear-gradient(100deg,rgba(50,12,17,.96),rgba(17,8,11,.96))!important;
+  border-bottom-color:var(--sg-line)!important;
+}
+h1,h2,h3,h4,.brand-name,.brand-title,.hero-title,.title,.section-title,
+.acc-name,.gi-name,.panel-head h2,.workspace-title{
+  color:var(--sg-gold2)!important;
+  -webkit-text-fill-color:var(--sg-gold2)!important;
+  text-shadow:0 0 14px rgba(255,194,71,.12);
+}
+p,label,.muted,.description,.subtitle,.hint,.brand-sub,.foot{color:var(--sg-muted)}
+a{color:#ffd477}
+a:hover{color:#fff0c4}
+button,.btn,input[type=button],input[type=submit],.tab,.ftab,.nav-btn,.action-btn,
+button:not(.unstyled){
+  border-color:rgba(255,194,71,.42)!important;
+  color:var(--sg-gold2)!important;
+  background:linear-gradient(135deg,rgba(111,22,29,.78),rgba(43,16,18,.92))!important;
+  box-shadow:inset 0 1px rgba(255,226,160,.08),0 7px 20px rgba(0,0,0,.22)!important;
+}
+button:hover,.btn:hover,input[type=button]:hover,input[type=submit]:hover,.tab:hover,.ftab:hover,.nav-btn:hover{
+  border-color:var(--sg-gold)!important;
+  background:linear-gradient(135deg,rgba(165,28,37,.9),rgba(83,27,19,.96))!important;
+  color:#fff4d6!important;transform:translateY(-1px);
+}
+button:disabled{opacity:.55}
+.btn.primary,.btn-gold,.btn-gold,.launch-btn,.lg-btn,.submit-btn,.tab.active,.ftab.active,
+button.primary,[type=submit]{
+  color:#1a0d08!important;
+  background:linear-gradient(110deg,#ffe2a0 0%,#ffc247 48%,#ff8b32 100%)!important;
+  border-color:#ffe2a0!important;
+  box-shadow:0 8px 25px rgba(255,160,38,.2)!important;
+}
+input,select,textarea,.search,.field input{
+  color:#fff8ed!important;background:rgba(9,7,9,.88)!important;
+  border-color:rgba(255,194,71,.28)!important;
+}
+input::placeholder,textarea::placeholder{color:#a88f80!important}
+input:focus,select:focus,textarea:focus{
+  outline:none!important;border-color:var(--sg-gold)!important;
+  box-shadow:0 0 0 3px rgba(255,194,71,.12)!important;
+}
+hr,.divider,.panel-head,.acc-stats,.gi-nums{border-color:rgba(255,194,71,.18)!important}
+.badge,.pill,.live-pill,.status,.tag{
+  border-color:rgba(255,194,71,.34)!important;
+}
+.pill,.live-pill{background:rgba(255,194,71,.1)!important;color:#ffe2a0!important}
+.progress,.bar,.cbar-track{background:#2b1517!important}
+.progress-bar,.bar span,.cbar-fill{background:linear-gradient(90deg,#9e1825,#e32630,#ffc247)!important}
+.logo,.logo-box,.gi-av{border-color:rgba(255,194,71,.5)!important;box-shadow:0 0 22px rgba(255,194,71,.16)!important}
+footer{color:#a88f80!important;border-color:var(--sg-line)!important}
+@media(max-width:600px){.card,.panel,.stat,.account,.gi-card{border-radius:15px}}
+
 </style>
 </head>
 <body>
