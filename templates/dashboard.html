@@ -712,6 +712,13 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
 </div>
 
 <script>
+// Keep the signed-in session attached to API calls when this page is embedded.
+const _shadinNativeFetch = window.fetch.bind(window);
+window.fetch = (input, init = {}) => _shadinNativeFetch(input, {
+    ...init,
+    credentials: "include"
+});
+
 let me = {username:"", credits:0, guilds:[]};
 let lastBotFetch = 0;
 let currentBots = [];
@@ -758,8 +765,17 @@ function switchTab(name, btn){
 async function loadMe(){
     try{
         const r = await fetch("/api/auth/me");
+        if(r.status === 401 || r.status === 403){ location.href = "/"; return; }
+        if(!r.ok){ throw new Error("Session check failed: " + r.status); }
         const d = await r.json();
-        if(!d.ok){ location.href = "/"; return; }
+        if(!d.ok){
+            if(d.error === "unauthorized" || d.error === "login_required"){
+                location.href = "/";
+            } else {
+                toast(d.error || "Could not load account session", "error");
+            }
+            return;
+        }
         me = d;
         _applyGeneratorStatus(d.generator_status);
         const dispName = d.username === "__owner__" ? "Owner" : (d.username === "__admin__" ? "Admin" : d.username);
@@ -772,7 +788,10 @@ async function loadMe(){
         const admBtn = document.getElementById("menu-admin-btn");
         if(admBtn) admBtn.style.display = d.is_admin ? "flex" : "none";
         updateLaunchButton();
-    }catch(e){ location.href = "/"; }
+    }catch(e){
+        console.warn("Dashboard session check failed:", e);
+        toast("Connection issue. Please refresh and try again.", "error");
+    }
 }
 
 function updateLaunchButton(){
